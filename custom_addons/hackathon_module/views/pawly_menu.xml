@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Pawly Main Application -->
+    <menuitem
+        id="menu_pawly_root"
+        name="Pawly"
+        sequence="10"
+    />
+
+    <!-- Dashboard -->
+    <menuitem
+        id="menu_pawly_dashboard"
+        name="Dashboard"
+        parent="menu_pawly_root"
+        action="action_pawly_dashboard"
+        sequence="1"
+    />
+</odoo>

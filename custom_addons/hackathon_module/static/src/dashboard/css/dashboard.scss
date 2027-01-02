@@ -1,0 +1,522 @@
+.pawly-dashboard {
+    display: flex;
+    min-height: calc(100vh - 46px);
+    background: #fff8f3;
+    color: #603b2b;
+    font-family: "Poppins", sans-serif;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* SIDEBAR */
+    .pawly-sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        width: 220px;
+        min-width: 220px;
+        height: calc(100vh - 46px);
+        overflow-y: auto;
+        padding: 22px 14px;
+        background: #fff0e5;
+        border-right: 1px solid #f1ded1;
+        z-index: 5;
+    }
+
+    .pawly-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 10px 28px;
+        color: #914522;
+        font-size: 25px;
+        font-weight: 800;
+
+        i {
+            color: #ed8052;
+            font-size: 29px;
+        }
+    }
+
+    .pawly-nav-title {
+        padding: 0 10px 10px;
+        color: #b18a76;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+    }
+
+    .pawly-navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 9px;
+            color: #684b3c;
+            font-size: 12px;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+
+            i {
+                width: 18px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            &:hover,
+            &.active {
+                background: #ef8256;
+                color: #fff;
+            }
+        }
+    }
+
+    .pawly-sidebar-bottom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 30px;
+        padding: 12px 8px;
+        color: #a77b65;
+        font-size: 10px;
+
+        i {
+            color: #e98260;
+        }
+    }
+
+    /* MAIN AREA */
+    .pawly-main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* HEADER */
+    .pawly-header {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 70px;
+        padding: 12px 25px;
+        background: #fffaf6;
+        border-bottom: 1px solid #f0e1d7;
+    }
+
+    .pawly-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 42%;
+        padding: 10px 14px;
+        background: #fff;
+        border: 1px solid #f0e1d7;
+        border-radius: 10px;
+        color: #ad8b79;
+
+        input {
+            width: 100%;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: #603b2b;
+            font-size: 12px;
+        }
+    }
+
+    .pawly-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pawly-user-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #f8dfd0;
+        color: #a65332;
+    }
+
+    .pawly-user-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        strong {
+            color: #603b2b;
+            font-size: 12px;
+        }
+
+        small {
+            color: #a58b7c;
+            font-size: 10px;
+        }
+    }
+
+    /* CONTENT */
+    .pawly-content {
+        padding: 22px;
+    }
+
+    /* WELCOME BANNER */
+    .pawly-welcome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 150px;
+        padding: 22px 26px;
+        overflow: hidden;
+        border: 1px solid #f1d7c7;
+        border-radius: 15px;
+        background: #fbe5d8;
+    }
+
+    .pawly-welcome-text {
+        position: relative;
+        z-index: 1;
+    }
+
+    .pawly-welcome-label {
+        color: #b66c4c;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .pawly-welcome h2 {
+        margin: 9px 0;
+        color: #713b25;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .pawly-welcome p {
+        margin: 0;
+        color: #8b5b43;
+        font-size: 13px;
+    }
+
+    .pawly-welcome-images {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 125px;
+
+        img {
+            width: 115px;
+            height: 110px;
+            object-fit: cover;
+            border: 4px solid #fff9f4;
+            border-radius: 15px;
+        }
+    }
+
+    
+    /* SUMMARY CARDS */
+    .pawly-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 18px;
+    }
+
+    .pawly-card {
+        min-width: 0;
+        padding: 16px;
+        background: #fffdfb;
+        border: 1px solid #f0dfd3;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(100, 55, 30, 0.04);
+    }
+
+    .pawly-stat-card {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 95px;
+
+        span {
+            color: #987a69;
+            font-size: 11px;
+        }
+
+        h2 {
+            margin: 7px 0 0;
+            color: #713b25;
+            font-size: 24px;
+            font-weight: 800;
+        }
+    }
+
+    .pawly-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: #fce8dc;
+        color: #e77c50;
+        font-size: 19px;
+         .pawly-stat-emoji {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI Emoji", sans-serif;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        i {
+            display: inline-block;
+            font-family: FontAwesome;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 19px;
+            line-height: 1;
+        }
+    }
+
+
+    /* DASHBOARD SECTIONS */
+    .pawly-section-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 15px;
+    }
+
+    .pawly-panel {
+        min-height: 175px;
+    }
+
+    .pawly-panel-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #f3e8e0;
+
+        h3 {
+            margin: 0;
+            color: #713b25;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    }
+
+    .pawly-view-all {
+        color: #e77c50;
+        font-size: 10px;
+        cursor: pointer;
+    }
+
+    .pawly-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 115px;
+        color: #b69a89;
+        text-align: center;
+
+        i {
+            color: #e6aa8c;
+            font-size: 23px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 11px;
+        }
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .pawly-dashboard {
+        .pawly-sidebar {
+            width: 185px;
+            min-width: 185px;
+        }
+
+        .pawly-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .pawly-section-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    .pawly-dashboard {
+        .pawly-sidebar {
+            width: 65px;
+            min-width: 65px;
+            padding: 15px 7px;
+        }
+
+        .pawly-logo span,
+        .pawly-nav-title,
+        .pawly-navigation a span,
+        .pawly-sidebar-bottom span {
+            display: none;
+        }
+
+        .pawly-navigation a {
+            justify-content: center;
+            padding: 12px 5px;
+        }
+
+        .pawly-section-grid,
+        .pawly-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .pawly-welcome-images img {
+            width: 65px;
+            height: 75px;
+        }
+
+        .pawly-header {
+            padding: 10px;
+        }
+
+        .pawly-content {
+            padding: 12px;
+        }
+    }
+}
+
+.pawly-dashboard {
+    .pawly-logo-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 13px;
+        background: #f8d9c7;
+        font-size: 25px;
+    }
+
+    .pawly-nav-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 23px;
+        min-width: 23px;
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    .pawly-navigation a {
+        gap: 12px;
+        min-height: 43px;
+    }
+
+    .pawly-navigation a.active .pawly-nav-icon,
+    .pawly-navigation a:hover .pawly-nav-icon {
+        filter: brightness(1.15);
+    }
+
+    .pawly-welcome-images img {
+        filter: sepia(15%) saturate(85%);
+        border: 4px solid #fff9f4;
+        box-shadow: 0 4px 12px rgba(113, 59, 37, 0.12);
+    }
+}
+
+/* FULL PAGE DASHBOARD LAYOUT */
+.pawly-dashboard {
+    width: 100%;
+    height: calc(100vh - 46px);
+    min-height: 0;
+    overflow: hidden;
+
+    .pawly-sidebar {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        flex-shrink: 0;
+    }
+
+    .pawly-main {
+        width: 0;
+        height: 100%;
+        min-width: 0;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .pawly-content {
+        width: 100%;
+        padding: 22px 25px;
+    }
+
+    /* LONG SEARCH BAR */
+    .pawly-header {
+        width: 100%;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .pawly-search {
+        width: auto;
+        max-width: 900px;
+        flex: 1;
+        min-height: 45px;
+    }
+
+    .pawly-user {
+        flex-shrink: 0;
+    }
+
+    /* FULL WIDTH SECTIONS */
+    .pawly-summary {
+        width: 100%;
+    }
+
+    .pawly-section-grid {
+        width: 100%;
+    }
+}
+
+/* BETTER USE OF SCREEN SPACE */
+@media (min-width: 1200px) {
+    .pawly-dashboard {
+        .pawly-content {
+            padding: 22px 28px;
+        }
+
+        .pawly-welcome {
+            min-height: 165px;
+        }
+
+        .pawly-section-grid {
+            gap: 15px;
+        }
+    }
+}

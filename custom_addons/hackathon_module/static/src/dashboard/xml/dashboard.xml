@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="pawly.PawlyDashboard">
+
+        <div class="pawly-dashboard">
+
+            <!-- SIDEBAR -->
+            <aside class="pawly-sidebar">
+
+                <div class="pawly-logo">
+    <span class="pawly-logo-icon">🐾</span>
+    <span>Pawly</span>
+</div>
+
+                <div class="pawly-nav-title">MAIN MENU</div>
+
+                
+                
+<nav class="pawly-navigation">
+    <a class="active">
+        <span class="pawly-nav-icon">⌂</span>
+        <span>Dashboard</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">👥</span>
+        <span>Customers</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">🐾</span>
+        <span>Pets</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">📅</span>
+        <span>Appointments</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">🩺</span>
+        <span>Medical Records</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💉</span>
+        <span>Vaccinations</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">✂️</span>
+        <span>Grooming</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">🏠</span>
+        <span>Boarding</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💊</span>
+        <span>Pharmacy</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💳</span>
+        <span>Billing</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">📊</span>
+        <span>Analytics</span>
+    </a>
+</nav>
+
+
+                <div class="pawly-sidebar-bottom">
+                    <i class="fa fa-heart"/>
+                    <span>Made with love for pets</span>
+                </div>
+
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="pawly-main">
+
+                <!-- HEADER -->
+                <header class="pawly-header">
+
+                    <div class="pawly-search">
+                        <i class="fa fa-search"/>
+                        <input
+                            type="text"
+                            placeholder="Search anything..."
+                        />
+                    </div>
+
+                    <div class="pawly-user">
+
+                        <i class="fa fa-bell"/>
+
+                        <div class="pawly-user-avatar">
+                            <i class="fa fa-user"/>
+                        </div>
+
+                        <div class="pawly-user-info">
+                            <strong>Admin</strong>
+                            <small>Administrator</small>
+                        </div>
+
+                    </div>
+
+                </header>
+
+                <!-- DASHBOARD BODY -->
+                <section class="pawly-content">
+
+                    <!-- WELCOME BANNER -->
+                    <div class="pawly-welcome">
+
+                        <div class="pawly-welcome-text">
+
+                            <span class="pawly-welcome-label">
+                                PET CARE MANAGEMENT
+                            </span>
+
+                            <h2>Welcome back, Admin!</h2>
+
+                            <p>
+                                Caring for pets, one paw at a time 🐾
+                            </p>
+
+                        </div>
+
+                        <div class="pawly-welcome-images">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=500"
+                                alt="Golden Retriever"
+                            />
+
+                            <img
+                                src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500"
+                                alt="Cute cat"
+                            />
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUMMARY CARDS -->
+                    <div class="pawly-summary">
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">👥</span>
+                            </div>
+
+                            <div>
+                                <span>Total Customers</span>
+                                <h2>—</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">🐾</span>
+                            </div>
+
+                            <div>
+                                <span>Total Pets</span>
+                                <h2>—</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">📅</span>
+                             </div>
+
+                            <div>
+                                <span>Today's Appointments</span>
+                                <h2>—</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                          <span class="pawly-stat-emoji">🏠</span>
+                            </div>
+
+                            <div>
+                                <span>Boarding</span>
+                                <h2>—</h2>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- APPOINTMENTS AND ACTIVITIES -->
+                    <div class="pawly-section-grid">
+
+                        <section class="pawly-card pawly-panel">
+
+                            <div class="pawly-panel-heading">
+
+                                <h3>Upcoming Appointments</h3>
+
+                                <span class="pawly-view-all">
+                                    View All
+                                </span>
+
+                            </div>
+
+                            <div class="pawly-empty-state">
+
+                                <i class="fa fa-calendar-o"/>
+
+                                <p>No appointment data available yet.</p>
+
+                            </div>
+
+                        </section>
+
+                        <section class="pawly-card pawly-panel">
+
+                            <div class="pawly-panel-heading">
+                                <h3>Recent Activities</h3>
+                            </div>
+
+                            <div class="pawly-empty-state">
+
+                                <i class="fa fa-clock-o"/>
+
+                                <p>No recent activities available.</p>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </section>
+            </main>
+
+        </div>
+
+    </t>
+
+</templates>
