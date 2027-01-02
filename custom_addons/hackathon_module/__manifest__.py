@@ -10,7 +10,9 @@
     'author': 'JG University Hackathon Team',
     'license': 'LGPL-3',
     'depends': ['base'],
-    'data': [],
+    'data': [
+    'data/appointment_sequence.xml',
+    ],    
     'installable': True,
     'application': True,
 }
