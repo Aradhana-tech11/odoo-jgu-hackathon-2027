@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_pawly_pet_internal_user,Pawly Pet Internal User,pawly.pet,base.group_user,crud,
+access_pawly_appointment_internal_user,Pawly Appointment Internal User,pawly.appointment,base.group_user,crud,
+access_pawly_service_resource_internal_user,Pawly Service Resource Internal User,pawly.service.resource,base.group_user,crud,
+access_pawly_consultation_internal_user,Pawly Consultation Internal User,pawly.consultation,base.group_user,crud,
+access_pawly_grooming_internal_user,Pawly Grooming Internal User,pawly.grooming,base.group_user,crud,

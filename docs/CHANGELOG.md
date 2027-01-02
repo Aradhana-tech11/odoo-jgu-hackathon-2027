@@ -2,6 +2,12 @@
 
 Record all notable contract and integration changes here, with the newest changes first.
 
+## 2027-01-02 — Consultation and Grooming Contract Alignment
+
+- Enforced fixed 60-minute grooming duration and aligned grooming state keys/transitions with the approved workflow.
+- Enforced consultation initial state and transition rules in the ORM model.
+- Added consultation state transition coverage to the shared contract and QA plan.
+
 ## 2027-01-02 — Initial Pawly Contract
 
 - Defined the MVP scope, staff roles, workflows, and assumptions based on the supplied PashuMitra problem statement.

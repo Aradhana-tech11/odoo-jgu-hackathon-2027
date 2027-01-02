@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t t-name="hackathon_module.PawlyCustomer">
+
+        <div class="pawly-customer-page">
+
+            <!-- PAGE HEADER -->
+            <div class="pawly-customer-header">
+
+                <div>
+                    <h1>Customer Management</h1>
+                    <p>Manage your Pawly customers and their information.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="pawly-customer-primary-btn"
+                    t-on-click="openCreateForm"
+                >
+                    <i class="fa fa-plus"/>
+                    Add Customer
+                </button>
+
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="pawly-customer-toolbar">
+
+                <div class="pawly-customer-search">
+
+                    <i class="fa fa-search"/>
+
+                    <input
+                        type="text"
+                        placeholder="Search customers..."
+                        t-att-value="state.search"
+                        t-on-input="onSearchInput"
+                    />
+
+                </div>
+
+                <select
+                    class="pawly-customer-filter"
+                    t-att-value="state.status"
+                    t-on-change="onStatusChange"
+                >
+                    <option value="all">All Customers</option>
+                    <option value="active">Active Customers</option>
+                    <option value="inactive">Inactive Customers</option>
+                </select>
+
+            </div>
+
+            <!-- CUSTOMER TABLE -->
+            <div class="pawly-customer-table-card">
+
+                <div class="pawly-customer-table-heading">
+                    <h3>Customer List</h3>
+                    <span>
+                        <t t-esc="state.customers.length"/>
+                        Customers
+                    </span>
+                </div>
+
+                <div class="pawly-customer-table-wrapper">
+
+                    <table class="pawly-customer-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Phone Number</th>
+                                <th>Email Address</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <t t-if="state.loading">
+                                <tr>
+                                    <td colspan="6" class="pawly-customer-message">
+                                        Loading customers...
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <t t-elif="state.customers.length === 0">
+                                <tr>
+                                    <td colspan="6" class="pawly-customer-message">
+                                        <div class="pawly-customer-empty">
+                                            <span>🐾</span>
+                                            <h3>No Customers Found</h3>
+                                            <p>Add a customer to get started.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <t t-else="">
+
+                                <t
+                                    t-foreach="state.customers"
+                                    t-as="customer"
+                                    t-key="customer.id"
+                                >
+
+                                    <tr>
+
+                                        <td>
+                                            <div class="pawly-customer-name">
+                                                <div class="pawly-customer-avatar">
+                                                    <i class="fa fa-user"/>
+                                                </div>
+
+                                                <strong>
+                                                    <t t-esc="customer.name"/>
+                                                </strong>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="customer.phone || '-'"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="customer.email || '-'"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="customer.city || '-'"/>
+                                        </td>
+
+                                        <td>
+                                            <span
+                                                t-att-class="customer.active
+                                                    ? 'pawly-customer-status active'
+                                                    : 'pawly-customer-status inactive'"
+                                            >
+                                                <t t-esc="customer.active
+                                                    ? 'Active'
+                                                    : 'Inactive'"
+                                                />
+                                            </span>
+                                        </td>
+
+                                        <td>
+
+                                            <div class="pawly-customer-actions">
+
+                                                <button
+                                                    type="button"
+                                                    class="pawly-customer-edit-btn"
+                                                    title="Edit Customer"
+                                                    t-on-click="() => this.openEditForm(customer)"
+                                                >
+                                                    <i class="fa fa-pencil"/>
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    t-att-class="customer.active
+                                                        ? 'pawly-customer-status-btn deactivate'
+                                                        : 'pawly-customer-status-btn activate'"
+                                                    t-att-title="customer.active
+                                                        ? 'Deactivate Customer'
+                                                        : 'Activate Customer'"
+                                                    t-on-click="() => this.toggleStatus(customer)"
+                                                >
+                                                    <i
+                                                        t-att-class="customer.active
+                                                            ? 'fa fa-ban'
+                                                            : 'fa fa-check'"
+                                                    />
+                                                </button>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+                            </t>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER FORM MODAL -->
+            <t t-if="state.showForm">
+
+                <div class="pawly-customer-modal-backdrop">
+
+                    <div class="pawly-customer-modal">
+                    
+                        <div class="pawly-customer-modal-header">
+
+                            <div>
+                                <h2>
+                                    <t t-esc="state.editingId
+                                        ? 'Edit Customer'
+                                        : 'Add New Customer'"
+                                    />
+                                </h2>
+
+                                <p>Enter customer details below.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="pawly-customer-close-btn"
+                                t-on-click="closeForm"
+                            >
+                                <i class="fa fa-times"/>
+                            </button>
+
+                        </div>
+
+                        <!-- FORM -->
+                        <div class="pawly-customer-form">
+
+                            <div class="pawly-customer-form-group">
+
+                                <label>Customer Name *</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="Enter customer name"
+                                    t-model="state.form.name"
+                                    t-att-class="state.errors.name
+                                        ? 'pawly-input-error'
+                                        : ''"
+                                />
+
+                                <small t-if="state.errors.name">
+                                    <t t-esc="state.errors.name"/>
+                                </small>
+
+                            </div>
+
+                            <div class="pawly-customer-form-group">
+
+                                <label>Phone Number *</label>
+
+                                <input
+                                    type="tel"
+                                    placeholder="Enter phone number"
+                                    t-model="state.form.phone"
+                                    t-att-class="state.errors.phone
+                                        ? 'pawly-input-error'
+                                        : ''"
+                                />
+
+                                <small t-if="state.errors.phone">
+                                    <t t-esc="state.errors.phone"/>
+                                </small>
+
+                            </div>
+
+                            <div class="pawly-customer-form-group">
+
+                                <label>Email Address</label>
+
+                                <input
+                                    type="email"
+                                    placeholder="Enter email address"
+                                    t-model="state.form.email"
+                                    t-att-class="state.errors.email
+                                        ? 'pawly-input-error'
+                                        : ''"
+                                />
+
+                                <small t-if="state.errors.email">
+                                    <t t-esc="state.errors.email"/>
+                                </small>
+
+                            </div>
+
+                            <div class="pawly-customer-form-group">
+
+                                <label>City</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="Enter city"
+                                    t-model="state.form.city"
+                                />
+
+                            </div>
+
+                        </div>
+
+                        <!-- MODAL FOOTER -->
+                        <div class="pawly-customer-modal-footer">
+
+                            <button
+                                type="button"
+                                class="pawly-customer-cancel-btn"
+                                t-on-click="closeForm"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="button"
+                                class="pawly-customer-save-btn"
+                                t-on-click="saveCustomer"
+                            >
+                                <i class="fa fa-save"/>
+                                <t t-esc="state.editingId
+                                    ? 'Update Customer'
+                                    : 'Save Customer'"
+                                />
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+        </div>
+
+    </t>
+
+</templates>
+pawly_customer.xml

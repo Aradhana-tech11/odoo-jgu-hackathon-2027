@@ -58,6 +58,7 @@ Menu visibility must depend on the user's groups.
 - Diagnosis.
 - Treatment notes.
 - Follow-up information.
+- Consultation state keys: `draft`, `in_progress`, `done`, and `cancelled`; offer only the documented forward transitions and cancellation before completion.
 - Veterinarian-only access.
 
 ### Service Bookings

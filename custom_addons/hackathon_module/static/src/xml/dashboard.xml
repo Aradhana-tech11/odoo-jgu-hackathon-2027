@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="pawly.PawlyDashboard">
+
+        <div class="pawly-dashboard">
+
+            <!-- SIDEBAR -->
+            <aside class="pawly-sidebar">
+
+                <div class="pawly-logo">
+    <span class="pawly-logo-icon">🐾</span>
+    <span>Pawly</span>
+</div>
+
+                <div class="pawly-nav-title">MAIN MENU</div>
+
+                
+                
+<nav class="pawly-navigation">
+    <a class="active">
+        <span class="pawly-nav-icon">⌂</span>
+        <span>Dashboard</span>
+    </a>
+    
+   <a href="#" t-on-click.prevent="() => this.openCustomers()">
+    <span class="pawly-nav-icon">👥</span>
+    <span>Customers</span>
+</a>
+
+    <a>
+        <span class="pawly-nav-icon">🐾</span>
+        <span>Pets</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">📅</span>
+        <span>Appointments</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">🩺</span>
+        <span>Medical Records</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💉</span>
+        <span>Vaccinations</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">✂️</span>
+        <span>Grooming</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">🏠</span>
+        <span>Boarding</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💊</span>
+        <span>Pharmacy</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">💳</span>
+        <span>Billing</span>
+    </a>
+    <a>
+        <span class="pawly-nav-icon">📊</span>
+        <span>Analytics</span>
+    </a>
+</nav>
+
+
+                <div class="pawly-sidebar-bottom">
+                    <i class="fa fa-heart"/>
+                    <span>Made with love for pets</span>
+                </div>
+
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="pawly-main">
+
+                <!-- HEADER -->
+                <header class="pawly-header">
+
+                    <div class="pawly-search">
+                        <i class="fa fa-search"/>
+                        <input
+                            type="text"
+                            placeholder="Search anything..."
+                        />
+                    </div>
+
+                    <div class="pawly-user">
+
+                        <i class="fa fa-bell"/>
+
+                        <div class="pawly-user-avatar">
+                            <i class="fa fa-user"/>
+                        </div>
+
+                        <div class="pawly-user-info">
+                            <strong t-if="data.currentUser" t-esc="data.currentUser"/>
+                            <strong t-elif="data.loading">Loading user…</strong>
+                            <strong t-else="">Signed-in user</strong>
+                            <small>Odoo user</small>
+                        </div>
+
+                    </div>
+
+                </header>
+
+                <!-- DASHBOARD BODY -->
+                <section class="pawly-content">
+
+                    <!-- WELCOME BANNER -->
+                    <div class="pawly-welcome">
+
+                        <div class="pawly-welcome-text">
+
+                            <span class="pawly-welcome-label">
+                                PET CARE MANAGEMENT
+                            </span>
+
+                            <h2 t-if="data.currentUser">
+                                Welcome back, <t t-esc="data.currentUser"/>!
+                            </h2>
+                            <h2 t-elif="data.loading">Loading dashboard…</h2>
+                            <h2 t-else="">Pawly Dashboard</h2>
+
+                            <p>
+                                Caring for pets, one paw at a time 🐾
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUMMARY CARDS -->
+                    <div class="pawly-summary">
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">👥</span>
+                            </div>
+
+                            <div>
+                                <span>Total Customers</span>
+                                <h2 t-if="data.loading">…</h2>
+                                <h2 t-elif="data.error">—</h2>
+                                <h2 t-else="" t-esc="data.summary.total_customers"/>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">🐾</span>
+                            </div>
+
+                            <div>
+                                <span>Total Pets</span>
+                                <h2 t-if="data.loading">…</h2>
+                                <h2 t-elif="data.error">—</h2>
+                                <h2 t-else="" t-esc="data.summary.total_pets"/>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                            <span class="pawly-stat-emoji">📅</span>
+                             </div>
+
+                            <div>
+                                <span>Today's Appointments</span>
+                                <h2 t-if="data.loading">…</h2>
+                                <h2 t-elif="data.error">—</h2>
+                                <h2 t-else="" t-esc="data.summary.today_appointments"/>
+                            </div>
+
+                        </div>
+
+                        <div class="pawly-card pawly-stat-card">
+
+                            <div class="pawly-stat-icon">
+                          <span class="pawly-stat-emoji">🏠</span>
+                            </div>
+
+                            <div>
+                                <span>Active Grooming</span>
+                                <h2 t-if="data.loading">…</h2>
+                                <h2 t-elif="data.error">—</h2>
+                                <h2 t-else="" t-esc="data.summary.active_groomings"/>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- APPOINTMENTS AND ACTIVITIES -->
+                    <div class="pawly-section-grid">
+
+                        <section class="pawly-card pawly-panel">
+
+                            <div class="pawly-panel-heading">
+
+                                <h3>Upcoming Appointments</h3>
+
+                                <span class="pawly-view-all">
+                                    View All
+                                </span>
+
+                            </div>
+
+                            <div t-if="data.loading" class="pawly-empty-state">
+                                <i class="fa fa-spinner fa-spin"/>
+                                <p>Loading appointments…</p>
+                            </div>
+                            <div t-elif="data.error" class="pawly-empty-state">
+                                <i class="fa fa-exclamation-circle"/>
+                                <p t-esc="data.error"/>
+                                <a href="#" class="pawly-view-all" t-on-click.prevent="loadDashboard">Retry</a>
+                            </div>
+                            <div t-elif="!data.upcomingAppointments.length" class="pawly-empty-state">
+                                <i class="fa fa-calendar-o"/>
+                                <p>No upcoming appointments.</p>
+                            </div>
+                            <div t-else="" class="pawly-empty-state">
+                                <div t-foreach="data.upcomingAppointments" t-as="appointment" t-key="appointment.id">
+                                    <p>
+                                        <strong t-esc="appointment.name"/>
+                                        <span> · </span>
+                                        <span t-esc="appointment.pet.name"/>
+                                    </p>
+                                    <p>
+                                        <span t-esc="this.formatServiceType(appointment.service_type)"/>
+                                        <span> · </span>
+                                        <span t-esc="this.formatDateTime(appointment.start_at)"/>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </section>
+
+                        <section class="pawly-card pawly-panel">
+
+                            <div class="pawly-panel-heading">
+                                <h3>Recent Grooming</h3>
+                            </div>
+
+                            <div t-if="data.loading" class="pawly-empty-state">
+                                <i class="fa fa-spinner fa-spin"/>
+                                <p>Loading grooming records…</p>
+                            </div>
+                            <div t-elif="data.error" class="pawly-empty-state">
+                                <i class="fa fa-exclamation-circle"/>
+                                <p t-esc="data.error"/>
+                            </div>
+                            <div t-elif="!data.recentGroomings.length" class="pawly-empty-state">
+                                <i class="fa fa-clock-o"/>
+                                <p>No grooming records yet.</p>
+                            </div>
+                            <div t-else="" class="pawly-empty-state">
+                                <div t-foreach="data.recentGroomings" t-as="grooming" t-key="grooming.id">
+                                    <p>
+                                        <strong t-esc="grooming.name"/>
+                                        <span> · </span>
+                                        <span t-esc="grooming.pet.name"/>
+                                    </p>
+                                    <p>
+                                        <span t-esc="this.formatGroomingService(grooming.service_type)"/>
+                                        <span> · </span>
+                                        <span t-esc="grooming.state"/>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </section>
+            </main>
+
+        </div>
+
+    </t>
+
+</templates>

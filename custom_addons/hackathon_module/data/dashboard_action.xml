@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_pawly_dashboard" model="ir.actions.client">
+        <field name="name">Pawly Dashboard</field>
+        <field name="tag">pawly.dashboard</field>
+    </record>
+
+    <menuitem
+        id="menu_pawly_root"
+        name="Pawly"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pawly_dashboard"
+        name="Dashboard"
+        parent="menu_pawly_root"
+        action="action_pawly_dashboard"
+        sequence="1"
+    />
+</odoo>

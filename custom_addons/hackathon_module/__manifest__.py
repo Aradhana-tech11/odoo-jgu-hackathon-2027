@@ -9,10 +9,20 @@
     'category': 'Services',
     'author': 'JG University Hackathon Team',
     'license': 'LGPL-3',
-    'depends': ['base'],
+    'depends': ['base', 'web'],
     'data': [
-    'data/appointment_sequence.xml',
-    ],    
+        'security/ir.access.csv',
+        'data/appointment_sequence.xml',
+        'data/grooming_sequence.xml',
+        'data/dashboard_action.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'hackathon_module/static/src/xml/dashboard.xml',
+            'hackathon_module/static/src/js/dashboard.js',
+            'hackathon_module/static/src/css/dashboard.scss',
+        ],
+    },
     'installable': True,
     'application': True,
 }

@@ -1,0 +1,113 @@
+.pawly-page {
+    background: #FFF3E8;
+    min-height: 100%;
+    padding: 18px;
+    color: #8D6E63;
+    font-family: Arial, sans-serif;
+
+    .pawly-panel {
+        background: #FFFFFF;
+        border: 1px solid #f3dfd2;
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .pawly-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+
+        h3 {
+            color: #8D6E63;
+            font-size: 19px;
+            margin: 0;
+        }
+    }
+
+    .pawly-primary {
+        background: #F47B55;
+        color: white;
+        border: 0;
+        border-radius: 7px;
+        padding: 8px 13px;
+        cursor: pointer;
+    }
+
+    .pawly-filters {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+
+        input, select {
+            border: 1px solid #eadbd1;
+            border-radius: 7px;
+            padding: 8px;
+            background: #fff;
+            color: #8D6E63;
+            min-width: 0;
+        }
+
+        input { flex: 1; }
+    }
+
+    .pawly-pet-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .pawly-pet-card {
+        text-align: center;
+        border: 1px solid #f0e2d9;
+        border-radius: 9px;
+        padding: 8px;
+        background: white;
+
+        img {
+            width: 100%;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        h4 {
+            color: #8D6E63;
+            margin: 7px 0 3px;
+            font-size: 15px;
+        }
+
+        p {
+            font-size: 11px;
+            margin: 3px 0 7px;
+        }
+    }
+
+    .pawly-status {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 10px;
+
+        &.active {
+            background: #e2f3df;
+            color: #43804c;
+        }
+
+        &.inactive {
+            background: #f8e2df;
+            color: #a34d40;
+        }
+    }
+
+    .pawly-message {
+        padding: 20px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .pawly-page .pawly-pet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

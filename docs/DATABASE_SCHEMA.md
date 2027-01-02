@@ -21,7 +21,8 @@ Retain Odoo's standard audit fields and behavior:
 | `pawly.pet` | `name` (required), `owner_id` (required), `species`, `breed`, `date_of_birth`, `sex`, `microchip`, `is_anxious`, `is_reactive`, `notes`, `active` | Owner: Many2one to `res.partner`. Microchip is optional and must be unique when provided. Anxious/reactive flags drive senior-groomer assignment. |
 | `pawly.appointment` | `name` (sequence), `pet_id`, `owner_id` (related/stored), `service_type`, `start_at`, `end_at`, `staff_user_id`, `resource_id`, `is_emergency`, `state`, `reason`, `internal_note` | Linked to a pet, assigned `res.users`, and a room/resource. Vet consultation duration is fixed at 20 minutes; grooming duration is fixed at 60 minutes. States and transitions are defined below. |
 | `pawly.consultation` | `appointment_id`, `pet_id`, `vet_user_id`, `consulted_at`, `symptoms`, `diagnosis`, `treatment_notes`, `follow_up_at`, `state` | Appointment is optional to support walk-ins. Pet and veterinarian are required. Clinical access must be restricted. |
-| `pawly.service.booking` | `pet_id`, `owner_id`, `service_type` (grooming/boarding), `start_at`, `end_at`, `assigned_user_id`, `resource_id`, `state`, `notes` | Grooming duration is 60 minutes. Boarding requires an assigned kennel for the entire stay. Service-specific state transitions are defined below. |
+| `pawly.grooming` (implemented) | `name`, `pet_id`, `appointment_id`, `service_type`, `groomer_user_id`, `start_at`, `duration_minutes`, `end_at`, `grooming_notes`, `special_instructions`, `state`, `actual_start_at`, `actual_end_at` | Grooming duration is fixed at 60 minutes. Grooming state transitions are defined below. |
+| `pawly.service.booking` (planned boarding model) | `pet_id`, `owner_id`, `start_at`, `end_at`, `assigned_user_id`, `resource_id`, `state`, `notes` | Boarding requires an assigned kennel for the entire stay. Boarding state transitions are defined below. This model is not present in the current addon. |
 | `pawly.service.resource` | `name`, `resource_type` (room/kennel), `compatible_species`, `active` | Used to prevent double-booking the same room/resource or kennel. A kennel can only be assigned to pets of a compatible species. |
 | `pawly.staff.profile` | `user_id`, `is_senior_groomer`, `active` | Qualification record for grooming assignment. Anxious or reactive dogs require a senior groomer. |
 | `pawly.prescription` | `consultation_id`, `pet_id`, `vet_user_id`, `prescribed_at`, `instructions`, `state` | Consultation is required. States and transitions are defined below. |
@@ -35,7 +36,8 @@ Transitions are forward-only except where cancellation is explicitly allowed. Co
 | Record | Allowed transitions |
 |---|---|
 | Appointment | `draft` → `confirmed` or `cancelled`; `confirmed` → `checked_in` or `cancelled`; `checked_in` → `in_progress` or `cancelled` only before service starts; `in_progress` → `done`; `done` and `cancelled` are terminal. Emergency walk-in may transition `draft` → `checked_in` directly. |
-| Grooming booking | `draft` → `confirmed` or `cancelled`; `confirmed` → `checked_in` or `cancelled`; `checked_in` → `in_progress` or `cancelled` only before work starts; `in_progress` → `done`; `done` and `cancelled` are terminal. |
+| Consultation | `draft` → `in_progress` or `cancelled`; `in_progress` → `done` or `cancelled`; `done` and `cancelled` are terminal. New consultations must start in `draft`. |
+| Grooming `pawly.grooming` | `draft` → `confirmed` or `cancelled`; `confirmed` → `checked_in` or `cancelled`; `checked_in` → `in_progress` or `cancelled` only before work starts; `in_progress` → `done`; `done` and `cancelled` are terminal. |
 | Boarding booking | `draft` → `confirmed` or `cancelled`; `confirmed` → `checked_in` or `cancelled`; `checked_in` → `checked_out`; `checked_out` and `cancelled` are terminal. |
 | Prescription | `draft` → `issued` or `cancelled`; `issued` → `partially_dispensed`, `dispensed`, or `cancelled` before any dispense; `partially_dispensed` → `dispensed`. `dispensed` and `cancelled` are terminal. |
 | Dispense record | `draft` → `done` or `cancelled`; `done` and `cancelled` are terminal. A completed dispense is never deleted; reversal requires a compensating Odoo Stock operation and audit record. |
@@ -53,7 +55,7 @@ Transitions are forward-only except where cancellation is explicitly allowed. Co
 - Attachments must follow the access permissions of their parent records.
 - Vet consultations and grooming appointments must start at or after 9:00 AM and end at or before 8:00 PM clinic-local time. Enforce fixed durations of 20 minutes for vet consultations and 60 minutes for grooming.
 - Boarding check-in/check-out appointments must be within clinic hours; the kennel reservation itself may span overnight dates.
-- Across `pawly.appointment` and `pawly.service.booking`, prevent overlapping active bookings when either the assigned staff member or the room/resource is the same. Draft and cancelled reservations do not block slots.
+- Across `pawly.appointment`, `pawly.grooming`, and the planned boarding model `pawly.service.booking`, prevent overlapping active bookings when either the assigned staff member or the room/resource is the same. Draft and cancelled reservations do not block slots.
 - Rescheduling a confirmed booking must re-run all availability, clinic-hour, duration, and compatibility validations and create an audit entry. Check-in and later states cannot be rescheduled.
 - Prevent kennel double-bookings across the full boarding interval, and validate kennel species compatibility at confirmation and check-in.
 - Require an active senior groomer for anxious/reactive dogs.

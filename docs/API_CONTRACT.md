@@ -13,7 +13,8 @@ Use the proposed `pawly.*` model names in [DATABASE_SCHEMA.md](DATABASE_SCHEMA.m
 - `pawly.pet`
 - `pawly.appointment`
 - `pawly.consultation`
-- `pawly.service.booking`
+- `pawly.grooming`
+- `pawly.service.booking` (planned boarding model)
 - `pawly.service.resource`
 - `pawly.staff.profile`
 - `pawly.prescription`
@@ -29,7 +30,8 @@ Link owners to `res.partner`, staff to `res.users`, pharmacy products to `produc
 | Pets | `pawly.pet`, `res.partner` | Search by pet name, species, microchip, and owner; preserve one primary owner; expose clinical data only to authorized groups. |
 | Appointments | `pawly.appointment` | Use `start_at`, `end_at`, `service_type`, `staff_user_id`, `resource_id`, `is_emergency`, and `state`; enforce clinic hours, duration, availability, and transitions server-side. |
 | Consultations | `pawly.consultation` | Require `pet_id` and `vet_user_id`; `appointment_id` is optional for emergency walk-ins. Restrict clinical fields to veterinarians and clinic administrators. |
-| Grooming/boarding | `pawly.service.booking`, `pawly.service.resource`, `pawly.staff.profile` | Enforce 60-minute grooming, kennel compatibility and availability, resource/staff conflict checks, and senior-groomer assignment for anxious/reactive dogs. |
+| Grooming | `pawly.grooming`, `pawly.appointment` | Enforce 60-minute duration, clinic hours, staff/appointment conflict checks, and documented grooming state transitions. |
+| Boarding (planned) | `pawly.service.booking`, `pawly.service.resource`, `pawly.staff.profile` | Enforce kennel compatibility and availability, resource/staff conflict checks, and senior-groomer assignment for anxious/reactive dogs. `pawly.service.booking` and `pawly.staff.profile` are not present in the current addon. |
 | Prescriptions | `pawly.prescription`, `pawly.prescription.line` | Require a consultation and at least one medicine line with product, dose, quantity, and instructions. |
 | Pharmacy dispensing | `pawly.dispense`, `stock.move`, `stock.move.line`, `stock.lot` | Record each completed dispense, lot/batch, quantity, responsible user, and stock movement. Never adjust inventory quantities directly. |
 
@@ -40,7 +42,8 @@ The UI may offer only actions valid for the current state and user group. The se
 | Model | Allowed transition sequence |
 |---|---|
 | `pawly.appointment` | `draft` → `confirmed` → `checked_in` → `in_progress` → `done`; cancellation is allowed from `draft`, `confirmed`, or `checked_in` before work begins. An emergency walk-in may move `draft` → `checked_in`. |
-| Grooming `pawly.service.booking` | `draft` → `confirmed` → `checked_in` → `in_progress` → `done`; cancel from `draft`/`confirmed`, or from `checked_in` only before work starts. |
+| `pawly.consultation` | `draft` → `in_progress` → `done`; cancel from `draft` or `in_progress`. `done` and `cancelled` are terminal. New consultations start in `draft`. |
+| Grooming `pawly.grooming` | `draft` → `confirmed` → `checked_in` → `in_progress` → `done`; cancel from `draft`/`confirmed`, or from `checked_in` only before work starts. |
 | Boarding `pawly.service.booking` | `draft` → `confirmed` → `checked_in` → `checked_out`; cancel from `draft` or `confirmed` only. |
 | `pawly.prescription` | `draft` → `issued` → `partially_dispensed` → `dispensed`, or `issued` → `dispensed` when fully dispensed at once. Cancel from `draft` or `issued` before dispensing. |
 | `pawly.dispense` | Complete or cancel a dispense operation through an auditable Odoo Stock operation. Completed records cannot be deleted; reverse using a compensating stock operation. |
